@@ -109,10 +109,10 @@
    "other_fossil": 2.4,
    "other_renewable": 1.8,
    "solar": 15.6,
-   "wind": 29.1
+   "wind": 29.0
   }
  },
- "mix_fetched": "2026-12-12T00:44:50+01:00",
+ "mix_fetched": "2026-12-12T10:52:53+01:00",
  "prices_fetched": "2026-12-11T00:08:52+01:00",
  "prices_source": "apidatos"
 }
