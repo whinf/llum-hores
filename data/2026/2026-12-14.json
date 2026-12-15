@@ -100,19 +100,20 @@
  ],
  "mix": {
   "co2_g_kwh": 175,
-  "renewable_pct": 38.8,
+  "renewable_pct": 38.6,
   "sources": {
-   "cogeneration": 5.4,
-   "gas": 35.5,
-   "hydro": 9.0,
-   "nuclear": 17.4,
-   "other_fossil": 2.9,
-   "other_renewable": 1.9,
-   "solar": 16.4,
-   "wind": 11.4
+   "coal": 0.7,
+   "cogeneration": 5.3,
+   "gas": 35.9,
+   "hydro": 8.8,
+   "nuclear": 17.0,
+   "other_fossil": 2.7,
+   "other_renewable": 1.8,
+   "solar": 16.6,
+   "wind": 11.3
   }
  },
- "mix_fetched": "2026-12-15T03:12:56+01:00",
+ "mix_fetched": "2026-12-15T15:20:49+01:00",
  "prices_fetched": "2026-12-13T22:57:16+01:00",
  "prices_source": "apidatos"
 }
