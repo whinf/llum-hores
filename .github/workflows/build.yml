@@ -24,9 +24,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    # En los runs programados un fallo no envía email: lo resume una vez al día el informe diario (report.yml)
+    continue-on-error: ${{ github.event_name == 'schedule' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -54,9 +53,16 @@ jobs:
         with:
           path: _site
 
+  # Publicar en un job aparte (como la plantilla oficial de Pages): en el mismo job, deploy-pages a veces
+  # buscaba el artefacto recién subido antes de que GitHub lo listara («No artifacts named github-pages»).
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    # En los runs programados un fallo no envía email: lo resume una vez al día el informe diario (report.yml)
+    continue-on-error: ${{ github.event_name == 'schedule' }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
-
-      # Si falta un dato importante, este paso falla y GitHub te envía un email.
-      - name: Comprobar que no falta ningún dato importante
-        run: python3 src/build.py --check

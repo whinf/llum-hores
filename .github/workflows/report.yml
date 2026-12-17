@@ -1,0 +1,42 @@
+# Un único informe al día de todas las webs de horaverda.es. Falla (y GitHub te envía UN email) solo si algo va mal;
+# el detalle completo está en el resumen del run. Los runs de cada web ya no envían emails por su cuenta.
+name: Informe diario
+
+on:
+  schedule:
+    - cron: "0 7 * * *"  # hacia las 8-9 h de Madrid (los crons de GitHub suelen llegar con retraso)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: repos/llum-hores
+      - uses: actions/checkout@v5
+        with:
+          repository: whinf/cerdanyola-local
+          path: repos/cerdanyola-local
+      - uses: actions/checkout@v5
+        with:
+          repository: whinf/santcugat-local
+          path: repos/santcugat-local
+      - uses: actions/checkout@v5
+        with:
+          repository: whinf/santesteve-local
+          path: repos/santesteve-local
+      - uses: actions/checkout@v5
+        with:
+          repository: whinf/vilassar-local
+          path: repos/vilassar-local
+
+      - name: Revisar las seis webs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 repos/llum-hores/tools/daily_report.py --repos repos
