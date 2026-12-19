@@ -98,6 +98,21 @@
    "t": "2026-12-18T23:00:00+01:00"
   }
  ],
+ "mix": {
+  "co2_g_kwh": 106,
+  "renewable_pct": 57.6,
+  "sources": {
+   "cogeneration": 5.5,
+   "gas": 17.2,
+   "hydro": 5.9,
+   "nuclear": 17.1,
+   "other_fossil": 2.5,
+   "other_renewable": 1.8,
+   "solar": 5.4,
+   "wind": 44.6
+  }
+ },
+ "mix_fetched": "2026-12-19T02:11:03+01:00",
  "prices_fetched": "2026-12-17T21:05:30+01:00",
  "prices_source": "apidatos"
 }
