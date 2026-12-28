@@ -98,6 +98,21 @@
    "t": "2026-12-27T23:00:00+01:00"
   }
  ],
+ "mix": {
+  "co2_g_kwh": 69,
+  "renewable_pct": 60.4,
+  "sources": {
+   "cogeneration": 3.4,
+   "gas": 11.6,
+   "hydro": 6.5,
+   "nuclear": 22.2,
+   "other_fossil": 2.5,
+   "other_renewable": 1.8,
+   "solar": 17.2,
+   "wind": 34.9
+  }
+ },
+ "mix_fetched": "2026-12-28T17:57:59+01:00",
  "prices_fetched": "2026-12-26T23:19:53+01:00",
  "prices_source": "esios"
 }
